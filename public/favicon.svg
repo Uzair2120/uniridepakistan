@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="unirideGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#unirideGrad)"/>
+  <path d="M9.5 23L12.4 14.4C13 12.8 14.5 11.8 16.2 11.8H23.8C25.5 11.8 27 12.8 27.6 14.4L30.5 23V28.5H27.2V26H12.8V28.5H9.5V23Z" fill="#ffffff"/>
+  <path d="M13.8 18.5H26.2L24.7 14.5H15.3L13.8 18.5Z" fill="#0f766e"/>
+  <circle cx="14.2" cy="22.8" r="1.9" fill="#0d9488"/>
+  <circle cx="25.8" cy="22.8" r="1.9" fill="#0d9488"/>
+</svg>

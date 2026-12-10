@@ -1,0 +1,421 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
+    }
+}
+
+/* ==========================================================================
+   OBSIDIAN + ELECTRIC EMERALD/CYAN STARTUP VISUAL ENGINE (100% CSP-SAFE)
+   ========================================================================== */
+
+.bg-obsidian {
+    background-color: #050811;
+}
+
+.bg-obsidian-surface {
+    background-color: #090e1c;
+}
+
+.bg-hero-aurora {
+    background-color: #050811;
+    background-image:
+        radial-gradient(ellipse 80% 60% at 15% -10%, rgba(16, 185, 129, 0.28) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(6, 182, 212, 0.24) 0%, transparent 54%),
+        radial-gradient(ellipse 60% 50% at 50% 105%, rgba(99, 102, 241, 0.18) 0%, transparent 60%);
+}
+
+.bg-aurora-deep {
+    background-color: #040710;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(6, 182, 212, 0.19) 0%, transparent 40%),
+        radial-gradient(circle at 52% 78%, rgba(16, 185, 129, 0.14) 0%, transparent 48%),
+        linear-gradient(180deg, #040710 0%, #070d1b 50%, #040710 100%);
+}
+
+.bg-dark-card,
+.glass-obsidian {
+    background-color: rgba(13, 20, 36, 0.72);
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.012) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+        0 24px 48px -16px rgba(0, 0, 0, 0.65);
+}
+
+.glass-obsidian-hover {
+    transition:
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-obsidian-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 212, 191, 0.42);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+        0 28px 56px -14px rgba(13, 148, 136, 0.22);
+}
+
+.bg-perspective-grid {
+    background-size: 44px 44px;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.bg-dark-grid {
+    background-size: 36px 36px;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.bg-subtle-grid {
+    background-color: #f4f7fb;
+    background-size: 32px 32px;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+.bg-brand-gradient {
+    background-image: linear-gradient(135deg, #10b981 0%, #0d9488 50%, #0891b2 100%);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+}
+
+.btn-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(135deg, #10b981 0%, #0d9488 50%, #06b6d4 100%);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+        0 12px 28px -6px rgba(16, 185, 129, 0.42);
+    transition:
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(24deg);
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.btn-shimmer:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+        0 18px 34px -6px rgba(20, 184, 166, 0.52);
+}
+
+.btn-shimmer:hover::after {
+    left: 135%;
+}
+
+.text-brand-gradient {
+    background-image: linear-gradient(135deg, #5eead4 0%, #34d399 45%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.text-brand-gradient-dark {
+    background-image: linear-gradient(135deg, #0d9488 0%, #059669 50%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================================================
+   INTERACTIVE CHOICE PILLS (Pure CSS :has() for Radios & Checkboxes)
+   ========================================================================== */
+
+.choice-pill {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+}
+
+.choice-pill:has(input:checked) {
+    background-image: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0891b2 100%);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.45);
+}
+
+.choice-pill-card {
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.choice-pill-card:has(input:checked) {
+    border-color: #0d9488;
+    background-color: rgba(240, 253, 250, 0.9);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+/* Range Slider Polish */
+input[type='range'].slider-glow {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+    outline: none;
+}
+
+input[type='range'].slider-glow::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 3px solid #0d9488;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+input[type='range'].slider-glow::-webkit-slider-thumb:hover {
+    transform: scale(1.14);
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS & SVG TELEMETRY
+   ========================================================================== */
+
+@keyframes floatSlow {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatReverse {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(9px);
+    }
+}
+
+@keyframes pulseGlow {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.88;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marqueeReverse {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes routeDash {
+    to {
+        stroke-dashoffset: -36;
+    }
+}
+
+@keyframes radarSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+    animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+    display: flex;
+    width: max-content;
+    animation: marqueeReverse 42s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+    animation-play-state: paused;
+}
+
+.animate-fade-up {
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-route-dash {
+    stroke-dasharray: 8 10;
+    animation: routeDash 1.4s linear infinite;
+}
+
+.animate-radar-spin {
+    transform-origin: center;
+    animation: radarSpin 14s linear infinite;
+}
+
+/* Scroll Reveal System */
+.js-reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 90ms;
+}
+
+.reveal-delay-2 {
+    transition-delay: 180ms;
+}
+
+.reveal-delay-3 {
+    transition-delay: 270ms;
+}
+
+/* Workspace Card Polish */
+.card-lift {
+    transition:
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 38px -14px rgba(15, 23, 42, 0.11);
+}
+
+/* Boarding Pass Perforation Notch */
+.ticket-divider {
+    position: relative;
+    border-top: 1px dashed #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-slow,
+    .animate-float-reverse,
+    .animate-pulse-glow,
+    .animate-marquee,
+    .animate-marquee-reverse,
+    .animate-fade-up,
+    .animate-route-dash,
+    .animate-radar-spin {
+        animation: none !important;
+    }
+
+    .js-reveal-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
