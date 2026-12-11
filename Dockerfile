@@ -1,5 +1,5 @@
 # Stage 1: Build Vite frontend assets
-FROM node:22-alpine AS assets
+FROM --platform=$BUILDPLATFORM node:22-alpine AS assets
 WORKDIR /app
 
 COPY package.json package-lock.json ./
